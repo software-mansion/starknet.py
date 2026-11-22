@@ -4107,4 +4107,4 @@ ledger = ["ledgerwallet"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10, <4"
-content-hash = "bf10de06474910b11816f9b3d99fa1574d2839da3885210d75254ce97851975a"
+content-hash = "87884f9e91397d754f45523141d7712e6b66c7b5679cf6c92db5177abe180b67"
