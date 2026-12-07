@@ -14,6 +14,7 @@ Migration guide
 ---------------------
 
 1. Fixed ``ImportError`` caused by a circular import when ``starknet_py.cairo.v1.type_parser`` or ``starknet_py.cairo.v2.type_parser`` was imported first.
+2. Fixed-size arrays (``[T; N]``) are now serialized without a length prefix, as Cairo does. Calls with such arguments no longer fail, their return values are deserialized correctly, and a value with a number of elements other than ``N`` is rejected.
 
 ****************************
 0.30.0 Migration guide
