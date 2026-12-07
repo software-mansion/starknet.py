@@ -33,6 +33,9 @@ from starknet_py.serialization.data_serializers.cairo_data_serializer import (
 )
 from starknet_py.serialization.data_serializers.enum_serializer import EnumSerializer
 from starknet_py.serialization.data_serializers.felt_serializer import FeltSerializer
+from starknet_py.serialization.data_serializers.fixed_size_array_serializer import (
+    FixedSizeArraySerializer,
+)
 from starknet_py.serialization.data_serializers.int_serializer import IntSerializer
 from starknet_py.serialization.data_serializers.named_tuple_serializer import (
     NamedTupleSerializer,
@@ -96,8 +99,13 @@ def serializer_for_type(cairo_type: CairoType) -> CairoDataSerializer:
             )
         )
 
-    if isinstance(cairo_type, (ArrayType, FixedSizeArrayType)):
+    if isinstance(cairo_type, ArrayType):
         return ArraySerializer(serializer_for_type(cairo_type.inner_type))
+
+    if isinstance(cairo_type, FixedSizeArrayType):
+        return FixedSizeArraySerializer(
+            serializer_for_type(cairo_type.inner_type), cairo_type.length
+        )
 
     if isinstance(cairo_type, TupleType):
         return TupleSerializer(
