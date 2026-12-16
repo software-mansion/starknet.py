@@ -766,7 +766,7 @@ This version contains a quick fix to parsing ABI for Cairo v2 contracts. Due to 
 
 .. currentmodule:: starknet_py.devnet_utils.devnet_client
 
-1. :class:`DevnetClient` has been implemented to interact with additional features of the `starknet-devnet-rs <https://github.com/0xSpaceShard/starknet-devnet-rs>`_
+1. :class:`DevnetClient` has been implemented to interact with additional features of the `starknet-devnet <https://github.com/software-mansion/starknet-devnet>`_
 
 .. currentmodule:: starknet_py.net.signer.ledger_signer
 
@@ -978,7 +978,7 @@ Other breaking changes not mentioned above.
 0.19.0 Development-related changes
 ----------------------------------
 
-Test execution has been transitioned to the new `starknet-devnet-rs <https://github.com/0xSpaceShard/starknet-devnet-rs>`_.
+Test execution has been transitioned to the new `starknet-devnet <https://github.com/software-mansion/starknet-devnet>`_.
 To adapt to this change, it should be installed locally and added to the ``PATH``. Further information regarding this change can be found in the `Development <https://starknetpy.readthedocs.io/en/latest/development.html>`_ section.
 
 **********************

@@ -3,7 +3,7 @@ name = "contracts_v2"
 version = "0.1.0"
 
 [dependencies]
-starknet = "2.15.1"
+starknet = "2.22.0"
 openzeppelin = "1.0.0"
 
 [[target.starknet-contract]]
