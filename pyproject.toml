@@ -139,8 +139,10 @@ skip_gitignore = true
 [tool.pytest.ini_options]
 addopts = [
     "-v",
-    "--reruns=5",
-    "--only-rerun=aiohttp.client_exceptions.ClientConnectorError"
+    "--reruns=3",
+    "--reruns-delay=60",
+    "--only-rerun=ClientConnectorError",
+    "--only-rerun=Client failed with code 429",
 ]
 markers = [
     "run_on_testnet: marks test that will only run on testnet (when --net=testnet)",
