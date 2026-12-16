@@ -81,6 +81,18 @@ class NumberAsHex(fields.Field):
         )
 
 
+class SignedNumberAsHex(NumberAsHex):
+    """
+    Like NumberAsHex, but also accepts negative values (e.g. "-0x10").
+    Cairo >= 2.22 emits negative immediates in CASM hints.
+    """
+
+    REGEX_PATTERN = r"^-?0x[a-fA-F0-9]+$"
+
+    def _is_int_and_in_range(self, value: Any) -> bool:
+        return isinstance(value, int) and -self.MAX_VALUE < value < self.MAX_VALUE
+
+
 class Felt(NumberAsHex):
     """
     Field used to serialize and deserialize felt type.
