@@ -9,6 +9,7 @@ from starknet_py.net.schemas.common import (
     DAModeField,
     Felt,
     NonPrefixedHex,
+    SignedNumberAsHex,
     StatusField,
     Uint64,
     Uint128,
@@ -277,3 +278,32 @@ def get_uint_error_message(
     class_type: Union[Type[Uint64], Type[Uint128]], value: Optional[Hash]
 ) -> str:
     return f"Invalid value provided for {class_type.__name__}: {str(value)}"
+
+
+class SchemaWithSignedNumberAsHex(Schema):
+    value = SignedNumberAsHex(data_key="value")
+
+
+@pytest.mark.parametrize(
+    "data, expected",
+    [
+        ("0x0", 0),
+        ("0x10", 16),
+        ("-0x10", -16),
+        ("-0x10000000000000000", -(2**64)),
+        (-5, -5),
+    ],
+)
+def test_deserialize_signed_number_as_hex(data, expected):
+    assert SchemaWithSignedNumberAsHex().load({"value": data}) == {"value": expected}
+
+
+@pytest.mark.parametrize("value, expected", [(16, "0x10"), (-16, "-0x10")])
+def test_serialize_signed_number_as_hex(value, expected):
+    assert SchemaWithSignedNumberAsHex().dump({"value": value}) == {"value": expected}
+
+
+@pytest.mark.parametrize("data", ["0x", "--0x1", "-1", "0xg", "1"])
+def test_deserialize_invalid_signed_number_as_hex(data):
+    with pytest.raises(ValidationError, match="Invalid value provided for"):
+        SchemaWithSignedNumberAsHex().load({"value": data})
