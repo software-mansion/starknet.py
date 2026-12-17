@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from typing import Generator
 
-from starknet_py.cairo.felt import decode_shortstring, encode_shortstring
 from starknet_py.serialization._context import (
     DeserializationContext,
     SerializationContext,
@@ -40,32 +39,39 @@ class ByteArraySerializer(CairoDataSerializer[str, str]):
         with context.push_entity("pending_word_len"):
             [pending_word_len] = context.reader.read(1)
 
-        pending_word = decode_shortstring(pending_word)
-        context.ensure_valid_value(
-            len(pending_word) == pending_word_len,
-            f"Invalid length {pending_word_len} for pending word {pending_word}",
-        )
-
         context.ensure_valid_value(
             0 <= pending_word_len < BYTES_31_SIZE,
             f"Pending word length should be in range [0; {BYTES_31_SIZE - 1}], got: {pending_word_len}",
         )
+        context.ensure_valid_value(
+            pending_word < 1 << (8 * pending_word_len),
+            f"Invalid length {pending_word_len} for pending word {pending_word:#x}",
+        )
+        for word in data:
+            context.ensure_valid_value(
+                word < 1 << (8 * BYTES_31_SIZE),
+                f"Data word {word:#x} does not fit in {BYTES_31_SIZE} bytes",
+            )
 
-        data_joined = "".join(map(decode_shortstring, data))
-        return data_joined + pending_word
+        value = b"".join(word.to_bytes(BYTES_31_SIZE, "big") for word in data)
+        value += pending_word.to_bytes(pending_word_len, "big")
+        return value.decode("utf-8")
 
     def serialize_with_context(
         self, context: SerializationContext, value: str
     ) -> Generator[int, None, None]:
         context.ensure_valid_type(value, isinstance(value, str), "str")
+        # Cairo stores ByteArray strings as UTF-8 bytes
+        encoded = value.encode("utf-8")
         data = [
-            value[i : i + BYTES_31_SIZE] for i in range(0, len(value), BYTES_31_SIZE)
+            int.from_bytes(encoded[i : i + BYTES_31_SIZE], "big")
+            for i in range(
+                0, len(encoded) - len(encoded) % BYTES_31_SIZE, BYTES_31_SIZE
+            )
         ]
-        pending_word = (
-            "" if len(data) == 0 or len(data[-1]) == BYTES_31_SIZE else data.pop(-1)
-        )
+        pending_word = encoded[len(data) * BYTES_31_SIZE :]
 
         yield len(data)
         yield from serialize_from_list([FeltSerializer()] * len(data), context, data)
-        yield encode_shortstring(pending_word)
+        yield int.from_bytes(pending_word, "big")
         yield len(pending_word)
