@@ -10,10 +10,17 @@ Migration guide
 
 1. ``starknet_py.abi.v1.parser_transformer`` and ``starknet_py.abi.v2.parser_transformer`` were moved to ``starknet_py.cairo.v1.parser_transformer`` and ``starknet_py.cairo.v2.parser_transformer``.
 
+[Unreleased] New types
+----------------------
+
+- ``starknet_py.net.schemas.common.SignedNumberAsHex`` - field that works like ``NumberAsHex``, but also accepts negative values (e.g. ``"-0x10"``).
+
 [Unreleased] Bugfixes
 ---------------------
 
 1. Fixed ``ImportError`` caused by a circular import when ``starknet_py.cairo.v1.type_parser`` or ``starknet_py.cairo.v2.type_parser`` was imported first.
+
+2. ``ImmediateSchema`` now uses ``SignedNumberAsHex``, so :class:`~starknet_py.net.executable_models.Immediate` values in CASM hints can be negative. Previously, deserializing compiled classes containing negative immediates failed.
 
 ****************************
 0.30.0 Migration guide
