@@ -1,6 +1,6 @@
-import importlib
 import os
 import shutil
+import subprocess
 import sys
 
 import pytest
@@ -10,13 +10,17 @@ PACKAGE_NAME = "starknet_py"
 
 def _import_in_isolation(module_name):
     # Import the module as if it were the first `starknet_py` import in a fresh
-    # interpreter (which is what users hit). Unloading everything first makes the
+    # interpreter (which is what users hit). A separate process makes the
     # result independent of the order of files, and catches cycles that only
     # break when entered from one specific module.
-    for name in list(sys.modules):
-        if name == PACKAGE_NAME or name.startswith(f"{PACKAGE_NAME}."):
-            del sys.modules[name]
-    importlib.import_module(module_name)
+    result = subprocess.run(
+        [sys.executable, "-c", f"import {module_name}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise ImportError(result.stderr)
 
 
 def assert_no_circular_imports():
