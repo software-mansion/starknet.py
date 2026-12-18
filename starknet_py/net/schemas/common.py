@@ -81,6 +81,20 @@ class NumberAsHex(fields.Field):
         )
 
 
+class SignedNumberAsHex(NumberAsHex):
+    """
+    Like NumberAsHex, but also accepts negative values (e.g. "-0x10").
+    Cairo emits negative immediates in CASM hints.
+    This schema is not present in the spec, issue:
+    https://github.com/starkware-libs/starknet-specs/issues/418
+    """
+
+    REGEX_PATTERN = r"^-?0x[a-fA-F0-9]+$"
+
+    def _is_int_and_in_range(self, value: Any) -> bool:
+        return isinstance(value, int) and -self.MAX_VALUE < value < self.MAX_VALUE
+
+
 class Felt(NumberAsHex):
     """
     Field used to serialize and deserialize felt type.

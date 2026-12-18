@@ -9,12 +9,12 @@ from starknet_py.tests.e2e.fixtures.misc import load_contract
     "contract_name, expected_class_hash",
     # fmt: off
     [
-        ("Account", 0x69ff59110d9e200023af324c1a7ad13a70fdfc6f2656b10e1a734b4b4c42e99),
-        ("ERC20", 0x6336c9e7111249a053c440269ea00200b6f35abb5fdb6d3d2ebf2a5259123c2),
-        ("HelloStarknet", 0x320e2f48a32633cf00ce939762d7b99339bb05b5c33fe6a2fa22803e1ccad6),
-        ("MinimalContract", 0x693b548e52c4a84765c161ba7675c204b562a298e274dc9a7daf01a9ea101d4),
-        ("TestContract", 0x296b0e338ebfd8066d26e2c7e43585c45c2b4c92cf0f33e634f767964a9504),
-        ("TokenBridge", 0x2691be4815fff40860df24e1c97c44dc4c37c260ea48446ecd2e5bf49344a9f),
+        ("Account", 0x1a4ffbaab30c163fc8e98124a34b903c8de781d5f2a2d17155a51f09b46b52e),
+        ("ERC20", 0x3e9601b315d2b5a87238361f9747f791e18cc2b2ac39755df1521d2bd45259f),
+        ("HelloStarknet", 0x550a0d47e5c559ccc91fb50b219abf89420b61c755f79831c6ff7ac7fb42519),
+        ("MinimalContract", 0x400372a922cd4a10d7494b4129f622130837066fca905f4d784a6d7618fe8f3),
+        ("TestContract", 0x3fc43038b09cc369f654a5b2f8b5cf324512466ddae32e2921f22e800fb7bbf),
+        ("TokenBridge", 0x751e8491fdcbdc1f793cd62d69b81870b622c6b541a4d357790bba979e90796),
     ],
     # fmt: on
 )

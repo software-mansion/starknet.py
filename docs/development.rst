@@ -18,7 +18,7 @@ Setup
 Starknet devnet
 ^^^^^^^^^^^^^^^
 
-To install `starknet-devnet-rs <https://github.com/0xSpaceShard/starknet-devnet-rs>`_ run the script ``./starknet_py/tests/install_devnet.sh``.
+To install `starknet-devnet <https://github.com/software-mansion/starknet-devnet>`_ run the script ``./starknet_py/tests/install_devnet.sh``.
 
 Environment variables
 ^^^^^^^^^^^^^^^^^^^^^

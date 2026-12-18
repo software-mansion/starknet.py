@@ -15,11 +15,11 @@ from starknet_py.tests.e2e.fixtures.misc import load_contract, read_contract
 @pytest.mark.parametrize(
     "contract, expected_casm_class_hash_poseidon",
     [
-        ("Account", 0x5dbbf9ef0cec2412b55b47f9e0f327705d134a4005a7f5047e21a87c73cefc1),
-        ("ERC20", 0x63d770d6182d0e98a99dc16811313acea7599abb4cbe080bc7ec6afbc993ba2),
-        ("HelloStarknet", 0x1309591e96340c14b6730aa531ca37fc870d1ad5abdbc27e114a5ec05c53fe4),
-        ("TestContract", 0x45fb3526adabe6b3f4c2e11fcc818496cd68065f6ca02e9cd0549f2095bd72d),
-        ("TokenBridge", 0x6d7fef17688c5a6758164e13abf21bb3b25778e19b2b8de9bae9929e57391ac),
+        ("Account", 0x377376220ae1fe47e50a7525ff3cf174921dc19b93b22c3aa3d17a42b904dc5),
+        ("ERC20", 0x884514363ea97dace7bd156b86f28a0d44c89b62db9cce312f2ec5c8e8ef0a),
+        ("HelloStarknet", 0x5dc467ba50cd86289b58e3a05b75a8a8fe754bf8a920b74d960e7b50152c7ec),
+        ("TestContract", 0x408e945102513aac9546821255428b35b39d0b7989a3b57ed34c85d5df78ce2),
+        ("TokenBridge", 0xdebe3e8b7b9aa103bd1ddf269edc2e7ffdae6d1a6b172a3b6cf72847586b),
     ],
 )
 def test_compute_casm_class_hash_with_poseidon(contract, expected_casm_class_hash_poseidon):
@@ -73,11 +73,11 @@ def test_get_casm_hash_method_for_starknet_version(starknet_version, expected_ha
 @pytest.mark.parametrize(
     "contract, expected_casm_class_hash_blake2s",
     [
-        ("Account", 0x4bea807d465f6eff9e66ba735cdba0bff688c1198f9679652e8cfd6e09a7895),
-        ("ERC20", 0x5970d51ec18663ca5359a4de3c73b975ca2af80cb3674a72653f1d5bfda58f2),
-        ("HelloStarknet", 0x33ed25fb8b61014debccfc269d9e47b87035c16b5d361df3e71650ed17dfd30),
-        ("TestContract", 0x6169b4bc8cbf4bed3f6b94c0de6ccfc48e78eb240cbdbd2a88a42bdb800818),
-        ("TokenBridge", 0x24925be8856a1528cca4b8a53ccd51ec92ab0318b512949abeca7bcb746a55e),
+        ("Account", 0x1ad2a58f054ae1c9676650fdda57d433294574daa521a5e5d3cbf235042f37),
+        ("ERC20", 0x1d287b9cffe1e8a876f86045ed7dc20f2a3247dc5a09becaf753190247fc4a0),
+        ("HelloStarknet", 0x6749e485ded91011150798098427a6c857eb75237c6eefe5260fa823809dcbf),
+        ("TestContract", 0x6170ac4c316645448040d3bdd83efa8b6d87ff5f6ed4c6c70134877ad6199bd),
+        ("TokenBridge", 0x18b9b71078f92157786af8d7f8cba52be6d3446685c4b7f789c3dee45266b7b),
     ],
 )
 
