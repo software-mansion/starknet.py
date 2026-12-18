@@ -84,7 +84,9 @@ class NumberAsHex(fields.Field):
 class SignedNumberAsHex(NumberAsHex):
     """
     Like NumberAsHex, but also accepts negative values (e.g. "-0x10").
-    Cairo >= 2.22 emits negative immediates in CASM hints.
+    Cairo emits negative immediates in CASM hints.
+    This schema is not present in the spec, issue:
+    https://github.com/starkware-libs/starknet-specs/issues/418
     """
 
     REGEX_PATTERN = r"^-?0x[a-fA-F0-9]+$"
