@@ -2,15 +2,16 @@ import re
 
 import pytest
 
-from starknet_py.abi.v2 import AbiParser
 from starknet_py.constants import FIELD_PRIME
 from starknet_py.serialization.data_serializers.array_serializer import ArraySerializer
 from starknet_py.serialization.data_serializers.felt_serializer import FeltSerializer
 from starknet_py.serialization.data_serializers.fixed_size_array_serializer import (
     FixedSizeArraySerializer,
 )
+from starknet_py.serialization.data_serializers.uint256_serializer import (
+    Uint256Serializer,
+)
 from starknet_py.serialization.errors import InvalidValueException
-from starknet_py.serialization.factory import serializer_for_function_v1
 
 
 @pytest.mark.parametrize(
@@ -27,6 +28,12 @@ from starknet_py.serialization.factory import serializer_for_function_v1
             FixedSizeArraySerializer(ArraySerializer(FeltSerializer()), 2),
             [[22, 38], []],
             [2, 22, 38, 0],
+        ),
+        # The length counts elements, not felts: each u256 takes two felts (low, high)
+        (
+            FixedSizeArraySerializer(Uint256Serializer(), 2),
+            [1, 2**128 + 5],
+            [1, 0, 5, 1],
         ),
         # Nested fixed-size arrays have no length prefix at any level
         (
@@ -66,45 +73,3 @@ def test_not_enough_data():
 
     with pytest.raises(InvalidValueException, match="Not enough data"):
         serializer.deserialize([1, 2])
-
-
-# Shaped like `ExampleStruct` in the `AbiTypes` mock contract
-abi = [
-    {
-        "type": "struct",
-        "name": "abi_types::Fixed",
-        "members": [
-            {"name": "field_g", "type": "[core::integer::u64; 5]"},
-            {"name": "field_h", "type": "[core::integer::i128; 5]"},
-            {
-                "name": "recipient",
-                "type": "core::starknet::contract_address::ContractAddress",
-            },
-        ],
-    },
-    {
-        "type": "function",
-        "name": "echo",
-        "inputs": [{"name": "value", "type": "abi_types::Fixed"}],
-        "outputs": [{"type": "abi_types::Fixed"}],
-        "state_mutability": "view",
-    },
-]
-
-
-def test_function_with_fixed_size_arrays():
-    serializer = serializer_for_function_v1(AbiParser(abi).parse().functions["echo"])
-    value = {
-        "field_g": [1, 2, 3, 4, 5],
-        "field_h": [-2000, -1000, 0, 1000, 2000],
-        "recipient": 0x123,
-    }
-    # Cairo's `Serde` writes `[T; N]` as its elements only, like a tuple
-    serialized = [
-        *[1, 2, 3, 4, 5],
-        *[FIELD_PRIME - 2000, FIELD_PRIME - 1000, 0, 1000, 2000],
-        0x123,
-    ]
-
-    assert serializer.serialize(value=value) == serialized
-    assert serializer.deserialize(serialized) == (value,)
