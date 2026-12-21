@@ -23,7 +23,8 @@ def _import_in_isolation(module_name):
         raise ImportError(result.stderr)
 
 
-def assert_no_circular_imports():
+def _module_names():
+    names = []
     for path, _, files in os.walk(PACKAGE_NAME):
         py_files = [f for f in files if f.endswith(".py")]
         for file in py_files:
@@ -47,7 +48,13 @@ def assert_no_circular_imports():
                 dotted_module_path = module_path_no_ext.replace(os.sep, ".")
                 module_name = f"{PACKAGE_NAME}.{dotted_module_path}"
 
-            _import_in_isolation(module_name)
+            names.append(module_name)
+    return names
+
+
+def assert_no_circular_imports():
+    for module_name in _module_names():
+        _import_in_isolation(module_name)
 
 
 def test_circular_imports_absent():
@@ -71,8 +78,10 @@ def _run_circular_import_test(module_name, import_a, import_b):
             rf"cannot import name 'B' from partially initialized module '{PACKAGE_NAME}.{module_name}.file_b' \(.*{PACKAGE_NAME}[\\/]+{module_name}[\\/]+file_b\.py\)"
             rf")"
         )
+        planted_module = f"{PACKAGE_NAME}.{module_name}.file_a"
+        assert planted_module in _module_names()
         with pytest.raises(ImportError, match=error_regex):
-            _import_in_isolation(f"{PACKAGE_NAME}.{module_name}.file_a")
+            _import_in_isolation(planted_module)
     finally:
         # Clean up temporary files
         if os.path.exists(module_path):
