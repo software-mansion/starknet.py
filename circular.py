@@ -88,9 +88,6 @@ def _run_circular_import_test(module_name, import_a, import_b):
         # Clean up temporary files
         if os.path.exists(module_path):
             shutil.rmtree(module_path)
-        sys.modules.pop(f"{PACKAGE_NAME}.{module_name}.file_a", None)
-        sys.modules.pop(f"{PACKAGE_NAME}.{module_name}.file_b", None)
-        sys.modules.pop(f"{PACKAGE_NAME}.{module_name}", None)
 
 
 def test_circular_imports_present():
