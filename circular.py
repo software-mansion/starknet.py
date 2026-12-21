@@ -10,9 +10,11 @@ PACKAGE_NAME = "starknet_py"
 
 def _import_in_isolation(module_name):
     # Import the module as if it were the first `starknet_py` import in a fresh
-    # interpreter (which is what users hit). A separate process makes the
-    # result independent of the order of files, and catches cycles that only
-    # break when entered from one specific module.
+    # interpreter (which is what users hit). Each import runs in its own process:
+    # clearing `sys.modules` and re-importing in one process kept old copies of
+    # the package in memory, so the check got slower and slower and timed out on CI.
+    # A separate process also makes the result independent of the order of files,
+    # and catches cycles that only break when entered from one specific module.
     result = subprocess.run(
         [sys.executable, "-c", f"import {module_name}"],
         capture_output=True,
