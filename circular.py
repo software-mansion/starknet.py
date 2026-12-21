@@ -72,7 +72,7 @@ def _run_circular_import_test(module_name, import_a, import_b):
             rf")"
         )
         with pytest.raises(ImportError, match=error_regex):
-            assert_no_circular_imports()
+            _import_in_isolation(f"{PACKAGE_NAME}.{module_name}.file_a")
     finally:
         # Clean up temporary files
         if os.path.exists(module_path):
