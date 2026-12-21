@@ -142,6 +142,17 @@ async def test_option_class_hash(account: BaseAccount) -> int:
 
 
 @pytest_asyncio.fixture(scope="package")
+async def abi_types_class_hash(account: BaseAccount) -> int:
+    contract = load_contract("AbiTypes", package="contracts_v2")
+    class_hash, _ = await declare_contract(
+        account,
+        contract["sierra"],
+        contract["casm"],
+    )
+    return class_hash
+
+
+@pytest_asyncio.fixture(scope="package")
 async def token_bridge_class_hash(account: BaseAccount) -> int:
     contract = load_contract("TokenBridge", package="contracts_v2")
     class_hash, _ = await declare_contract(
