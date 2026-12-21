@@ -78,10 +78,10 @@ def _run_circular_import_test(module_name, import_a, import_b):
             rf"cannot import name 'B' from partially initialized module '{PACKAGE_NAME}.{module_name}.file_b' \(.*{PACKAGE_NAME}[\\/]+{module_name}[\\/]+file_b\.py\)"
             rf")"
         )
-        planted_module = f"{PACKAGE_NAME}.{module_name}.file_a"
-        assert planted_module in _module_names()
+        cyclic_module = f"{PACKAGE_NAME}.{module_name}.file_a"
+        assert cyclic_module in _module_names()
         with pytest.raises(ImportError, match=error_regex):
-            _import_in_isolation(planted_module)
+            _import_in_isolation(cyclic_module)
     finally:
         # Clean up temporary files
         if os.path.exists(module_path):
