@@ -23,7 +23,7 @@ jobs:
     env:
       DEVNET_URL: http://127.0.0.1:5050
       DEVNET_FORK_URL: http://127.0.0.1:5051
-      SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL }}
+      SEPOLIA_RPC_URL: https://rpc.pathfinder.swmansion.com/testnet-sepolia/rpc/v0_10
     steps:
       - uses: actions/checkout@v7.0.1
 

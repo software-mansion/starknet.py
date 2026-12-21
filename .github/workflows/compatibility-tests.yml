@@ -55,10 +55,10 @@ jobs:
         strategy:
             fail-fast: false
         env:
-            SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL }}
+            SEPOLIA_RPC_URL: https://rpc.pathfinder.swmansion.com/testnet-sepolia/rpc/v0_10
             SEPOLIA_ACCOUNT_ADDRESS: ${{ secrets.SEPOLIA_ACCOUNT_ADDRESS }}
             SEPOLIA_ACCOUNT_PRIVATE_KEY: ${{ secrets.SEPOLIA_ACCOUNT_PRIVATE_KEY }}
-            INTEGRATION_RPC_URL: ${{ secrets.INTEGRATION_RPC_URL }}
+            INTEGRATION_RPC_URL: https://rpc.pathfinder.swmansion.com/integration-sepolia/rpc/v0_10
         steps:
             - uses: actions/checkout@v7.0.1
 
