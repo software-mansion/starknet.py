@@ -182,7 +182,7 @@ async def test_from_address_on_v1_contract(account, erc20_class_hash: int):
 @pytest.mark.asyncio
 async def test_invoke_contract_with_bytearray(string_contract):
     (initial_string,) = await string_contract.functions["get_string"].call()
-    assert initial_string == "Hello"
+    assert initial_string == "Hello!"
 
     value_to_set = """
         Lorem ipsum dolor sit amet, consectetur adipiscing elit,
