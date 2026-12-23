@@ -19,6 +19,7 @@ Migration guide
 ---------------------
 
 1. Fixed ``ImportError`` caused by a circular import when ``starknet_py.cairo.v1.type_parser`` or ``starknet_py.cairo.v2.type_parser`` was imported first.
+2. ``ByteArraySerializer`` now encodes and decodes ``ByteArray`` values as UTF-8 bytes, as Cairo does for string literals. Non-ASCII strings no longer raise on serialization and are no longer decoded byte by byte, and leading null bytes are kept. A ``ByteArray`` that is not valid UTF-8 now raises ``InvalidValueException``.
 
 2. ``ImmediateSchema`` now uses ``SignedNumberAsHex``, so :class:`~starknet_py.net.executable_models.Immediate` values in CASM hints can be negative. Previously, deserializing compiled classes containing negative immediates failed.
 
