@@ -1,7 +1,8 @@
 from typing import Any, List, Optional, Tuple
 
 import lark
-from lark import Token, Transformer
+from lark import Token, Transformer, v_args
+from lark.tree import Meta
 
 from starknet_py.cairo.data_types import (
     ArrayType,
@@ -62,10 +63,11 @@ class ParserTransformer(Transformer):
     Transforms the lark tree into CairoTypes.
     """
 
-    def __init__(self, type_identifiers: Optional[dict] = None) -> None:
+    def __init__(self, type_identifiers: Optional[dict] = None, code: str = "") -> None:
         if type_identifiers is None:
             type_identifiers = {}
         self.type_identifiers = type_identifiers
+        self.code = code
         super(Transformer, self).__init__()
 
     # pylint: disable=no-self-use
@@ -134,15 +136,16 @@ class ParserTransformer(Transformer):
         """
         return ArrayType(value[0])
 
-    def type_identifier(self, tokens: List[Token]) -> TypeIdentifier:
+    @v_args(meta=True)
+    def type_identifier(self, meta: Meta, _value: List[Any]) -> CairoType:
         """
-        Structs and enums are defined as follows: (IDENTIFIER | "::")+ [some not important info]
+        Structs and enums are defined as follows: (IDENTIFIER | "::")+ [generic arguments]
         where IDENTIFIER is a string.
 
-        Tokens would contain strings and types (if it is present).
-        We are interested only in the strings because a structure (or enum) name can be built from them.
+        Generic arguments are a part of the name: `Pair::<core::felt252>` and `Pair::<core::integer::u256>` are
+        two separate types in the ABI. That is why the name is taken directly from the parsed code.
         """
-        name = "::".join(token for token in tokens if isinstance(token, str))
+        name = self.code[meta.start_pos : meta.end_pos]
         if name in self.type_identifiers:
             return self.type_identifiers[name]
         return TypeIdentifier(name)
@@ -183,10 +186,11 @@ def parse(
         grammar=ABI_EBNF,
         start="type",
         parser="earley",
+        propagate_positions=True,
     )
     parsed = grammar_parser.parse(code)
 
-    parser_transformer = ParserTransformer(type_identifiers)
+    parser_transformer = ParserTransformer(type_identifiers, code)
     cairo_type = parser_transformer.transform(parsed)
 
     return cairo_type

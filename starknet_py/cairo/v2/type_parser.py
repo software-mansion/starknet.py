@@ -69,8 +69,11 @@ class TypeParser:
         """
         parsed = parse(type_string, self.defined_types)
         if isinstance(parsed, TypeIdentifier):
+            # Cairo compilers older than 2.1.0 omit some of the used generic types from the ABI. In such case fall back
+            # to a type with the same name, but with different generic arguments.
+            name = parsed.name.split("<")[0].strip(":")
             for defined_name in self.defined_types.keys():
-                if parsed.name == defined_name.split("<")[0].strip(":"):
+                if name == defined_name.split("<")[0].strip(":"):
                     return self.defined_types[defined_name]
             raise UnknownCairoTypeError(parsed.name)
 

@@ -24,6 +24,8 @@ Migration guide
 
 3. Fixed-size arrays (``[T; N]``) are now serialized without a length prefix, as Cairo does. Calls with such arguments no longer fail, their return values are deserialized correctly, and a value with a number of elements other than ``N`` is rejected.
 
+4. Generic structs and enums are now matched by their full name in the ABI. Previously, generic arguments were ignored, so with both ``Pair::<core::felt252>`` and ``Pair::<core::integer::u256>`` in the ABI, the first one was used for both. Generic types nested in other types (e.g. ``Array::<Pair::<core::felt252>>``) no longer fail either.
+
 ****************************
 0.30.0 Migration guide
 ****************************
