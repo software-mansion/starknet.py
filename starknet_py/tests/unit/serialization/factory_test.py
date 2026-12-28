@@ -3,9 +3,19 @@ from collections import OrderedDict
 import pytest
 
 from starknet_py.abi.v0 import Abi
-from starknet_py.cairo.data_types import FeltType, NamedTupleType, StructType, TupleType
+from starknet_py.cairo.data_types import (
+    ArrayType,
+    FeltType,
+    FixedSizeArrayType,
+    NamedTupleType,
+    StructType,
+    TupleType,
+)
 from starknet_py.serialization.data_serializers.array_serializer import ArraySerializer
 from starknet_py.serialization.data_serializers.felt_serializer import FeltSerializer
+from starknet_py.serialization.data_serializers.fixed_size_array_serializer import (
+    FixedSizeArraySerializer,
+)
 from starknet_py.serialization.data_serializers.named_tuple_serializer import (
     NamedTupleSerializer,
 )
@@ -78,6 +88,11 @@ event_serializer = PayloadSerializer(OrderedDict(pool_id=pool_id_serializer_v2))
         (abi.defined_structures["PoolId"], pool_id_serializer),
         (abi.defined_structures["User"], user_serializer),
         (abi_v2.events["PoolIdAdded"], event_serializer),
+        (ArrayType(FeltType()), ArraySerializer(FeltSerializer())),
+        (
+            FixedSizeArrayType(FeltType(), 3),
+            FixedSizeArraySerializer(FeltSerializer(), 3),
+        ),
         (
             StructType(
                 "structure",

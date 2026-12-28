@@ -27,6 +27,8 @@ Specific serializers
     :exclude-members: __init__, __new__
 .. autoclass:: ArraySerializer
     :exclude-members: __init__, __new__
+.. autoclass:: FixedSizeArraySerializer
+    :exclude-members: __init__, __new__
 .. autoclass:: NamedTupleSerializer
     :exclude-members: __init__, __new__
 .. autoclass:: StructSerializer

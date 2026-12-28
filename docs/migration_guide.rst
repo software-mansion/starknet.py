@@ -22,6 +22,8 @@ Migration guide
 
 2. ``ImmediateSchema`` now uses ``SignedNumberAsHex``, so :class:`~starknet_py.net.executable_models.Immediate` values in CASM hints can be negative. Previously, deserializing compiled classes containing negative immediates failed.
 
+3. Fixed-size arrays (``[T; N]``) are now serialized without a length prefix, as Cairo does. Calls with such arguments no longer fail, their return values are deserialized correctly, and a value with a number of elements other than ``N`` is rejected.
+
 ****************************
 0.30.0 Migration guide
 ****************************

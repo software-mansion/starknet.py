@@ -3,6 +3,7 @@ from .bool_serializer import BoolSerializer
 from .byte_array_serializer import ByteArraySerializer
 from .cairo_data_serializer import CairoDataSerializer
 from .felt_serializer import FeltSerializer
+from .fixed_size_array_serializer import FixedSizeArraySerializer
 from .named_tuple_serializer import NamedTupleSerializer
 from .payload_serializer import PayloadSerializer
 from .struct_serializer import StructSerializer

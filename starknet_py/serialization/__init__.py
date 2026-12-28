@@ -3,6 +3,7 @@ from .data_serializers import (
     ArraySerializer,
     CairoDataSerializer,
     FeltSerializer,
+    FixedSizeArraySerializer,
     NamedTupleSerializer,
     PayloadSerializer,
     StructSerializer,

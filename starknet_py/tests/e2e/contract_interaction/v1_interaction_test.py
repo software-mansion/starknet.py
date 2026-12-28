@@ -152,6 +152,28 @@ async def test_serializing_enum(account, test_enum_class_hash: int):
     reason="Contract exists only in v2 directory",
 )
 @pytest.mark.asyncio
+async def test_serializing_fixed_size_arrays(account, abi_types_class_hash: int):
+    abi_types = await deploy_v3_contract(
+        account=account,
+        contract_name="AbiTypes",
+        class_hash=abi_types_class_hash,
+    )
+
+    (example_struct,) = await abi_types.functions["example_external_function"].call(
+        recipient=account.address, amount=1
+    )
+
+    # Cairo returns `[u64; 5]` and `[i128; 5]` as their elements only, with no
+    # length prefix
+    assert example_struct["field_g"] == [1, 2, 3, 4, 5]
+    assert example_struct["field_h"] == [-2000, -1000, 0, 1000, 2000]
+
+
+@pytest.mark.skipif(
+    _contract_dir == "v1",
+    reason="Contract exists only in v2 directory",
+)
+@pytest.mark.asyncio
 async def test_from_address_on_v1_contract(account, erc20_class_hash: int):
     calldata = {
         "name_": encode_shortstring("erc20_basic"),
