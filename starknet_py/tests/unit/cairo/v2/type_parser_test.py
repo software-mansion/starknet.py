@@ -7,8 +7,11 @@ from starknet_py.cairo.data_types import (
     ArrayType,
     EnumType,
     FeltType,
+    FixedSizeArrayType,
+    OptionType,
     StructType,
     TupleType,
+    UintType,
     UnitType,
 )
 from starknet_py.cairo.v2.type_parser import TypeParser, UnknownCairoTypeError
@@ -108,3 +111,52 @@ def test_names_not_matching():
         ValueError, match="Keys must match name of type, 'OtherName' != 'Uint256'."
     ):
         TypeParser({"OtherName": uint256_type})
+
+
+pair_felt_type = StructType(
+    "test::Pair::<core::felt252>", OrderedDict(a=FeltType(), b=FeltType())
+)
+pair_u256_type = StructType(
+    "test::Pair::<core::integer::u256>",
+    OrderedDict(a=UintType(256), b=UintType(256)),
+)
+result_unit_type = EnumType(
+    "core::result::Result::<(), core::felt252>",
+    OrderedDict(Ok=UnitType(), Err=FeltType()),
+)
+result_pair_type = EnumType(
+    "core::result::Result::<test::Pair::<core::integer::u256>, core::felt252>",
+    OrderedDict(Ok=pair_u256_type, Err=FeltType()),
+)
+generic_types = [pair_felt_type, pair_u256_type, result_unit_type, result_pair_type]
+
+
+@pytest.mark.parametrize("defined_types", [generic_types, generic_types[::-1]])
+@pytest.mark.parametrize("generic_type", generic_types)
+def test_parse_generic_types(defined_types, generic_type):
+    parser = TypeParser({type_.name: type_ for type_ in defined_types})
+    name = generic_type.name
+
+    assert parser.parse_inline_type(name) is generic_type
+    assert parser.parse_inline_type(f"core::array::Array::<{name}>") == ArrayType(
+        generic_type
+    )
+    assert parser.parse_inline_type(f"core::array::Span::<{name}>") == ArrayType(
+        generic_type
+    )
+    assert parser.parse_inline_type(f"core::option::Option::<{name}>") == OptionType(
+        generic_type
+    )
+    assert parser.parse_inline_type(f"[{name}; 2]") == FixedSizeArrayType(
+        generic_type, 2
+    )
+    assert parser.parse_inline_type(f"({name}, core::felt252)") == TupleType(
+        [generic_type, FeltType()]
+    )
+
+
+def test_generic_type_missing_in_abi():
+    # Cairo compilers older than 2.1.0 omit some of the used generic types from the ABI
+    parser = TypeParser({pair_felt_type.name: pair_felt_type})
+
+    assert parser.parse_inline_type(pair_u256_type.name) is pair_felt_type
