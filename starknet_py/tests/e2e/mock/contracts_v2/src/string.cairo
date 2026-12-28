@@ -7,7 +7,7 @@ mod MyString {
 
     #[constructor]
     fn constructor(ref self: ContractState) {
-        self.string.write("Hello");
+        self.string.write("Hello!");
     }
 
     #[external(v0)]

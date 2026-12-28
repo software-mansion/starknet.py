@@ -46,7 +46,7 @@ black = "^26.5.1"
 poethepoet = "^0.49.0"
 coverage = "^7.2.1"
 pytest-asyncio = "^1.4.0"
-pylint = "4.1.3"
+pylint = "4.1.5"
 pytest-mock = "^3.6.1"
 pytest-xdist = "^3.2.1"
 pyright = "1.1.414"
@@ -139,8 +139,10 @@ skip_gitignore = true
 [tool.pytest.ini_options]
 addopts = [
     "-v",
-    "--reruns=5",
-    "--only-rerun=aiohttp.client_exceptions.ClientConnectorError"
+    "--reruns=3",
+    "--reruns-delay=60",
+    "--only-rerun=ClientConnectorError",
+    "--only-rerun=Client failed with code 429",
 ]
 markers = [
     "run_on_testnet: marks test that will only run on testnet (when --net=testnet)",

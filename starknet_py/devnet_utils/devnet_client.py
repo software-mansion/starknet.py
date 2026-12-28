@@ -41,7 +41,7 @@ class DevnetClient(FullNodeClient):
         """
         Client for interacting with Starknet devnet json-rpc interface.
 
-        Based on https://0xspaceshard.github.io/starknet-devnet-rs/docs/intro
+        Based on https://docs.swmansion.com/starknet-devnet/docs/intro
 
         :param node_url: Url of the node providing rpc interface
         :param session: Aiohttp session to be used for request. If not provided, client will create a session for
@@ -208,7 +208,7 @@ class DevnetClient(FullNodeClient):
     ) -> str:
         """
         Loads a `MockStarknetMessaging
-        <https://github.com/0xSpaceShard/starknet-devnet-rs/blob/138120b355c44ae60269167b326d1a267f7af0a8/contracts/l1-l2-messaging/solidity/src/MockStarknetMessaging.sol>`_
+        <https://github.com/software-mansion/starknet-devnet/blob/138120b355c44ae60269167b326d1a267f7af0a8/contracts/l1-l2-messaging/solidity/src/MockStarknetMessaging.sol>`_
         contract. The address parameter is optional; if provided, the MockStarknetMessaging contract will be fetched
         from that address, otherwise a new one will be deployed.
 

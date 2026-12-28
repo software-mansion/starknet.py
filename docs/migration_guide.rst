@@ -10,11 +10,18 @@ Migration guide
 
 1. ``starknet_py.abi.v1.parser_transformer`` and ``starknet_py.abi.v2.parser_transformer`` were moved to ``starknet_py.cairo.v1.parser_transformer`` and ``starknet_py.cairo.v2.parser_transformer``.
 
+[Unreleased] New types
+----------------------
+
+- ``starknet_py.net.schemas.common.SignedNumberAsHex`` - field that works like ``NumberAsHex``, but also accepts negative values (e.g. ``"-0x10"``).
+
 [Unreleased] Bugfixes
 ---------------------
 
 1. Fixed ``ImportError`` caused by a circular import when ``starknet_py.cairo.v1.type_parser`` or ``starknet_py.cairo.v2.type_parser`` was imported first.
 2. Fixed-size arrays (``[T; N]``) are now serialized without a length prefix, as Cairo does. Calls with such arguments no longer fail, their return values are deserialized correctly, and a value with a number of elements other than ``N`` is rejected.
+
+2. ``ImmediateSchema`` now uses ``SignedNumberAsHex``, so :class:`~starknet_py.net.executable_models.Immediate` values in CASM hints can be negative. Previously, deserializing compiled classes containing negative immediates failed.
 
 ****************************
 0.30.0 Migration guide
@@ -767,7 +774,7 @@ This version contains a quick fix to parsing ABI for Cairo v2 contracts. Due to 
 
 .. currentmodule:: starknet_py.devnet_utils.devnet_client
 
-1. :class:`DevnetClient` has been implemented to interact with additional features of the `starknet-devnet-rs <https://github.com/0xSpaceShard/starknet-devnet-rs>`_
+1. :class:`DevnetClient` has been implemented to interact with additional features of the `starknet-devnet <https://github.com/software-mansion/starknet-devnet>`_
 
 .. currentmodule:: starknet_py.net.signer.ledger_signer
 
@@ -979,7 +986,7 @@ Other breaking changes not mentioned above.
 0.19.0 Development-related changes
 ----------------------------------
 
-Test execution has been transitioned to the new `starknet-devnet-rs <https://github.com/0xSpaceShard/starknet-devnet-rs>`_.
+Test execution has been transitioned to the new `starknet-devnet <https://github.com/software-mansion/starknet-devnet>`_.
 To adapt to this change, it should be installed locally and added to the ``PATH``. Further information regarding this change can be found in the `Development <https://starknetpy.readthedocs.io/en/latest/development.html>`_ section.
 
 **********************

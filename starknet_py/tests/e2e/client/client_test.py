@@ -164,7 +164,7 @@ async def test_get_messages_status(client):
 @pytest.mark.asyncio
 async def test_get_storage_proof(client):
     # Devnet doesn't support storage proofs, hence we need to use mock
-    # https://github.com/0xSpaceShard/starknet-devnet/blob/27594f86b86ca227fe85784dba4a93ddfed9650b/tests/integration/general_rpc_tests.rs#L56
+    # https://github.com/software-mansion/starknet-devnet/blob/27594f86b86ca227fe85784dba4a93ddfed9650b/tests/integration/general_rpc_tests.rs#L56
 
     with patch(
         f"{RpcHttpClient.__module__}.RpcHttpClient.call", AsyncMock()

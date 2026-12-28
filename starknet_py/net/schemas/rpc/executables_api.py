@@ -83,7 +83,7 @@ from starknet_py.net.executable_models import (
     WideMul128,
     WideMul128Inner,
 )
-from starknet_py.net.schemas.common import NumberAsHex
+from starknet_py.net.schemas.common import NumberAsHex, SignedNumberAsHex
 from starknet_py.utils.schema import Schema
 
 
@@ -141,7 +141,7 @@ class DoubleDerefSchema(Schema):
 
 
 class ImmediateSchema(Schema):
-    immediate = NumberAsHex(data_key="Immediate", required=True)
+    immediate = SignedNumberAsHex(data_key="Immediate", required=True)
 
     @post_load
     def make_dataclass(self, data, **kwargs) -> Immediate:

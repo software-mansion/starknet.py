@@ -1,6 +1,6 @@
-import importlib
 import os
 import shutil
+import subprocess
 import sys
 
 import pytest
@@ -10,16 +10,23 @@ PACKAGE_NAME = "starknet_py"
 
 def _import_in_isolation(module_name):
     # Import the module as if it were the first `starknet_py` import in a fresh
-    # interpreter (which is what users hit). Unloading everything first makes the
-    # result independent of the order of files, and catches cycles that only
-    # break when entered from one specific module.
-    for name in list(sys.modules):
-        if name == PACKAGE_NAME or name.startswith(f"{PACKAGE_NAME}."):
-            del sys.modules[name]
-    importlib.import_module(module_name)
+    # interpreter (which is what users hit). Each import runs in its own process:
+    # clearing `sys.modules` and re-importing in one process kept old copies of
+    # the package in memory, so the check got slower and slower and timed out on CI.
+    # A separate process also makes the result independent of the order of files,
+    # and catches cycles that only break when entered from one specific module.
+    result = subprocess.run(
+        [sys.executable, "-c", f"import {module_name}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise ImportError(result.stderr)
 
 
-def assert_no_circular_imports():
+def _module_names():
+    names = []
     for path, _, files in os.walk(PACKAGE_NAME):
         py_files = [f for f in files if f.endswith(".py")]
         for file in py_files:
@@ -43,7 +50,13 @@ def assert_no_circular_imports():
                 dotted_module_path = module_path_no_ext.replace(os.sep, ".")
                 module_name = f"{PACKAGE_NAME}.{dotted_module_path}"
 
-            _import_in_isolation(module_name)
+            names.append(module_name)
+    return names
+
+
+def assert_no_circular_imports():
+    for module_name in _module_names():
+        _import_in_isolation(module_name)
 
 
 def test_circular_imports_absent():
@@ -67,15 +80,14 @@ def _run_circular_import_test(module_name, import_a, import_b):
             rf"cannot import name 'B' from partially initialized module '{PACKAGE_NAME}.{module_name}.file_b' \(.*{PACKAGE_NAME}[\\/]+{module_name}[\\/]+file_b\.py\)"
             rf")"
         )
+        cyclic_module = f"{PACKAGE_NAME}.{module_name}.file_a"
+        assert cyclic_module in _module_names()
         with pytest.raises(ImportError, match=error_regex):
-            assert_no_circular_imports()
+            _import_in_isolation(cyclic_module)
     finally:
         # Clean up temporary files
         if os.path.exists(module_path):
             shutil.rmtree(module_path)
-        sys.modules.pop(f"{PACKAGE_NAME}.{module_name}.file_a", None)
-        sys.modules.pop(f"{PACKAGE_NAME}.{module_name}.file_b", None)
-        sys.modules.pop(f"{PACKAGE_NAME}.{module_name}", None)
 
 
 def test_circular_imports_present():
