@@ -74,5 +74,5 @@ def test_enum_serializer_rejects_invalid_variant_index(variant_index):
     ],
 )
 def test_enum_serializer_rejects_unknown_variant_on_serialize(value):
-    with pytest.raises(InvalidValueException, match="'missing' is not in list"):
+    with pytest.raises(InvalidValueException, match="unknown enum variant 'missing'"):
         serializer.serialize(value)
