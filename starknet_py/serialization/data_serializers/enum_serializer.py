@@ -35,6 +35,11 @@ class EnumSerializer(CairoDataSerializer[Union[Dict, TupleDataclass], TupleDatac
         self, context: DeserializationContext
     ) -> TupleDataclass:
         [variant_index] = context.reader.read(1)
+        context.ensure_valid_value(
+            0 <= variant_index < len(self.serializers),
+            f"invalid enum variant index '{variant_index}' - "
+            f"must be in [0, {len(self.serializers)}) range",
+        )
         variant_name, serializer = self._get_variant(variant_index)
 
         with context.push_entity("enum.variant: " + variant_name):
@@ -59,6 +64,10 @@ class EnumSerializer(CairoDataSerializer[Union[Dict, TupleDataclass], TupleDatac
         else:
             variant_name, variant_value = value
 
+        context.ensure_valid_value(
+            variant_name in self.serializers,
+            f"unknown enum variant '{variant_name}'",
+        )
         yield self._get_variant_index(variant_name)
         yield from self.serializers[variant_name].serialize_with_context(
             context, variant_value

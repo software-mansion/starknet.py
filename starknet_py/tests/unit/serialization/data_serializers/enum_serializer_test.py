@@ -10,6 +10,8 @@ from starknet_py.serialization.data_serializers.struct_serializer import (
     StructSerializer,
 )
 from starknet_py.serialization.data_serializers.uint_serializer import UintSerializer
+from starknet_py.serialization.errors import InvalidValueException
+from starknet_py.serialization.tuple_dataclass import TupleDataclass
 
 serializer = EnumSerializer(
     serializers=OrderedDict(
@@ -50,3 +52,27 @@ def test_serializer_throws_on_wrong_parameters():
 
     with pytest.raises(ValueError, match="Can serialize only one enum variant, got: 0"):
         serializer.serialize({})
+
+
+@pytest.mark.parametrize("variant_index", [3, 5, -1])
+def test_enum_serializer_rejects_invalid_variant_index(variant_index):
+    with pytest.raises(
+        InvalidValueException,
+        match=(
+            f"invalid enum variant index '{variant_index}' - "
+            r"must be in \[0, 3\) range"
+        ),
+    ):
+        serializer.deserialize([variant_index, 123])
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        {"missing": 123},
+        TupleDataclass.from_dict({"variant": "missing", "value": 123}),
+    ],
+)
+def test_enum_serializer_rejects_unknown_variant_on_serialize(value):
+    with pytest.raises(InvalidValueException, match="unknown enum variant 'missing'"):
+        serializer.serialize(value)
