@@ -28,6 +28,10 @@ class OptionSerializer(CairoDataSerializer[Optional[Any], Optional[Any]]):
         self, context: DeserializationContext
     ) -> Optional[Any]:
         (is_none,) = context.reader.read(1)
+        context.ensure_valid_value(
+            is_none in [0, 1],
+            f"invalid option discriminant '{is_none}' - must be 0 or 1",
+        )
         if is_none == 1:
             return None
 

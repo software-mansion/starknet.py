@@ -24,6 +24,8 @@ Migration guide
 
 3. Fixed-size arrays (``[T; N]``) are now serialized without a length prefix, as Cairo does. Calls with such arguments no longer fail, their return values are deserialized correctly, and a value with a number of elements other than ``N`` is rejected.
 
+4. ``OptionSerializer`` and ``EnumSerializer`` now reject invalid variant indexes during deserialization with ``InvalidValueException``. Previously, an option discriminant other than ``1`` was treated as ``Some``, a negative enum index selected a variant from the end of the list, and an enum index past the end raised ``IndexError``.
+
 ****************************
 0.30.0 Migration guide
 ****************************
