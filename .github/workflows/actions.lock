@@ -13,7 +13,7 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'addnab/docker-run-action@v3'
         - 'asdf-vm/actions@v4.0.1'
-        - 'codecov/codecov-action@v7.1.1'
+        - 'codecov/codecov-action@v7.2.0'
     '.github/workflows/compatibility-tests-dispatcher.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/compatibility-tests.yml':
@@ -23,7 +23,7 @@ workflows:
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'asdf-vm/actions@v4.0.1'
-        - 'codecov/codecov-action@v7.1.1'
+        - 'codecov/codecov-action@v7.2.0'
     '.github/workflows/package.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
@@ -36,7 +36,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/setup-python@v7.1.0'
-        - 'codecov/codecov-action@v7.1.1'
+        - 'codecov/codecov-action@v7.2.0'
         - 'vampire/setup-wsl@v7.2.0'
 dependencies:
     'actions/cache@v4.3.0':
@@ -89,9 +89,9 @@ dependencies:
         commit: 'sha1-b7bcd026f18772e44fe1026d729e1611cc435d47'
         owner_id: 17869024
         repo_id: 225084930
-    'codecov/codecov-action@v7.1.1':
-        ref: 'v7.1.1'
-        commit: 'sha1-303a32d7a59b442fa8d48b6a1cc6825c09c847a5'
+    'codecov/codecov-action@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-84b928902c8a96b3233d9019a0c1384c2a593d32'
         owner_id: 8226205
         repo_id: 200299178
         uses:
